@@ -239,5 +239,55 @@
         "value": ""
       }
     ]
+  },
+  {
+    "id": "video-slider",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "label",
+        "label": "Etiqueta",
+        "description": "Texto sobre el título, p. ej. «Ver ahora»",
+        "value": ""
+      }
+    ]
+  },
+  {
+    "id": "video-slider-item",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "media_image",
+        "label": "Póster",
+        "description": "Imagen de portada del vídeo (DAM)",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "media_youtubeId",
+        "label": "ID de YouTube",
+        "description": "Solo el ID del vídeo (11 caracteres), no la URL",
+        "required": true,
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "copy_title",
+        "label": "Título",
+        "required": true,
+        "value": ""
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "copy_text",
+        "label": "Descripción",
+        "value": ""
+      }
+    ]
   }
 ]

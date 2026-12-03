@@ -16,7 +16,8 @@
       "cards",
       "columns",
       "fragment",
-      "industries"
+      "industries",
+      "video-slider"
     ]
   },
   {
@@ -44,6 +45,12 @@
     "id": "industries",
     "components": [
       "industries-item"
+    ]
+  },
+  {
+    "id": "video-slider",
+    "components": [
+      "video-slider-item"
     ]
   }
 ]
