@@ -17,7 +17,8 @@
       "columns",
       "fragment",
       "industries",
-      "video-slider"
+      "video-slider",
+      "hero-banner"
     ]
   },
   {
@@ -39,6 +40,12 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "hero-banner",
+    "components": [
+      "hero-banner-item"
     ]
   },
   {

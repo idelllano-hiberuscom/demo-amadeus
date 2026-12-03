@@ -60,7 +60,8 @@
         "columns",
         "fragment",
         "industries",
-        "video-slider"
+        "video-slider",
+        "hero-banner"
       ]
     }
   ]

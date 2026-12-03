@@ -211,6 +211,98 @@
     ]
   },
   {
+    "id": "hero-banner",
+    "fields": [
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "contact_link",
+        "label": "Contact CTA link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "contact_linkText",
+        "label": "Contact CTA text"
+      },
+      {
+        "component": "text",
+        "valueType": "number",
+        "name": "delay",
+        "label": "Autoplay delay (ms)",
+        "value": "5000"
+      }
+    ]
+  },
+  {
+    "id": "hero-banner-item",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "media_image",
+        "label": "Poster image",
+        "multi": false
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "media_video",
+        "label": "Background video (mp4)",
+        "required": true
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "copy_label",
+        "label": "Label"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "copy_headline",
+        "label": "Headline",
+        "required": true
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "copy_style",
+        "label": "Label style",
+        "value": "normal",
+        "options": [
+          {
+            "name": "Normal",
+            "value": "normal"
+          },
+          {
+            "name": "Big",
+            "value": "big"
+          }
+        ]
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "cta_link",
+        "label": "Button link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "cta_linkText",
+        "label": "Button text"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "tab_label",
+        "label": "Tab text",
+        "required": true
+      }
+    ]
+  },
+  {
     "id": "hero",
     "fields": [
       {
