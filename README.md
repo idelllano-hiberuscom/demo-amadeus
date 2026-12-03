@@ -2,8 +2,8 @@
 Your project's description...
 
 ## Environments
-- Preview: https://main--{repo}--{owner}.aem.page/
-- Live: https://main--{repo}--{owner}.aem.live/
+- Preview: https://main--demo-amadeus--idelllano-hiberuscom.aem.page/
+- Live: https://main--demo-amadeus--idelllano-hiberuscom.aem.live/
 
 ## Documentation
 
