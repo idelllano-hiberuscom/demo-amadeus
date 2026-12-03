@@ -30,7 +30,7 @@ function addVideo(link) {
   video.playsInline = true;
   video.setAttribute('muted', '');
   video.setAttribute('aria-label', link.textContent.trim());
-  // MOCK (POC): the portal's videos are not in our DAM; its authored DAM path is played from the portal
+  // MOCK (POC): the portal's videos are not in our DAM; its DAM path is played from the portal
   const { pathname } = new URL(link.href, window.location.href);
   const fromPortal = pathname.startsWith('/content/dam/amadeuswebevo/');
   video.src = fromPortal ? `https://amadeus.com${pathname}` : link.href;
