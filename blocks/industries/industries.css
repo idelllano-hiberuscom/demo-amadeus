@@ -7,6 +7,10 @@
     /* texto de introducción (etiqueta y título) centrado sobre las teselas */
     .default-content-wrapper {
         text-align: center;
+
+        p {
+            font-weight: var(--font-weight-medium);
+        }
     }
 
     .industries-wrapper {
