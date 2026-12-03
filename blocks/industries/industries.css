@@ -1,0 +1,116 @@
+.industries-container {
+    /* sube la especificidad sobre `main > .section { margin: 40px 0 }` de styles.css */
+    &.section {
+        margin: 0;
+    }
+
+    .industries-wrapper {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .industries {
+        overflow: hidden;
+
+        @media (prefers-reduced-motion: reduce) {
+            overflow-x: auto;
+        }
+    }
+
+    .industries-track {
+        display: flex;
+        width: 200%;
+        animation: industries-scroll 15s linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+
+        .industries-item {
+            position: relative;
+            display: flex;
+            flex: 0 0 12.5%;
+            align-items: center;
+            justify-content: center;
+            height: 250px;
+            color: var(--color-white);
+            cursor: pointer;
+
+            &:nth-child(odd) {
+                background: var(--color-blue);
+            }
+
+            &:nth-child(even) {
+                background: var(--color-navy);
+            }
+
+            .industries-icon,
+            .industries-text {
+                position: absolute;
+                transition: opacity 0.8s;
+
+                p {
+                    margin: 0;
+                }
+            }
+
+            .industries-icon {
+                font-family: var(--icon-font-family);
+                font-size: var(--font-size-icon-lg);
+                line-height: 1.5;
+            }
+
+            .industries-text {
+                font-size: var(--font-size-20);
+                line-height: 1.5;
+                text-align: center;
+                opacity: 0;
+            }
+
+            .industries-link {
+                color: inherit;
+
+                &:hover {
+                    color: inherit;
+                    text-decoration: none;
+                }
+
+                /* tesela entera clicable sin mover el DOM de las celdas */
+                &::after {
+                    position: absolute;
+                    inset: 0;
+                    content: '';
+                }
+            }
+
+            &:hover,
+            &:focus-within {
+                .industries-icon {
+                    opacity: 0;
+                }
+
+                .industries-text {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    &:hover,
+    &:focus-within {
+        .industries-track {
+            animation-play-state: paused;
+        }
+    }
+}
+
+@keyframes industries-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
