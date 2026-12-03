@@ -214,5 +214,30 @@
         "valueType": "string"
       }
     ]
+  },
+  {
+    "id": "industries-item",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "icon",
+        "label": "Icon (AmadeusIconFont character)",
+        "value": ""
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "Link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "Link text",
+        "value": ""
+      }
+    ]
   }
 ]
