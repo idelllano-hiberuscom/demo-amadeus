@@ -1,5 +1,5 @@
 mountpoints:
   /:
-    url: "https://author-p34633-e1230004.adobeaemcloud.com/bin/franklin.delivery/idelllano-hiberuscom/demo-amadeus/main"
+    url: "https://author-p34633-e913315.adobeaemcloud.com/bin/franklin.delivery/idelllano-hiberuscom/demo-amadeus/main"
     type: "markup"
     suffix: ".html"
