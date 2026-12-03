@@ -304,6 +304,43 @@ button.button.accent:disabled:focus-visible {
   color: var(--dark-color);
 }
 
+/* primary button in default content (outside blocks and styled sections): blue, rounded, with arrow, centered */
+main .default-content-wrapper > p.button-wrapper {
+  text-align: center;
+}
+
+main .default-content-wrapper a.button.primary {
+  gap: var(--space-2);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  padding: var(--button-padding);
+  background-color: var(--link-color);
+  background-clip: padding-box;
+  color: var(--color-white);
+  font-size: var(--font-size-lead);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-body);
+}
+
+main .default-content-wrapper a.button.primary::after {
+  content: "\e944";
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin-left: var(--space-2);
+  font-family: var(--icon-font-family);
+  font-size: var(--icon-size);
+  font-weight: normal;
+  line-height: var(--icon-size);
+}
+
+main .default-content-wrapper a.button.primary:hover,
+main .default-content-wrapper a.button.primary:focus-visible {
+  border-color: transparent;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
 main img {
   max-width: 100%;
   width: auto;
