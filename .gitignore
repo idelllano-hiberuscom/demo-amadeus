@@ -31,3 +31,6 @@ eds-ai.json
 .claude/commands/
 .claude/.eds-ai-capas.json
 .eds-ai/
+
+# Copias de AEM antes de escribir: contenido del cliente, no va a git
+.eds-pipeline/aem-backups/
