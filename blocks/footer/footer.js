@@ -224,6 +224,14 @@ async function buildFooter(block) {
       img.loading = 'lazy';
       img.decoding = 'async';
     });
+    // AEM solo guarda un enlace con texto: el texto del autor pasa a nombre accesible y no se pinta
+    parts.logo.querySelectorAll('a').forEach((a) => {
+      const text = a.textContent.trim();
+      if (a.querySelector('img') && text) {
+        a.setAttribute('aria-label', text);
+        [...a.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).forEach((n) => n.remove());
+      }
+    });
     header.append(parts.logo);
   }
   if (parts.label) header.append(buildLanguage(parts.label, parts.languages));

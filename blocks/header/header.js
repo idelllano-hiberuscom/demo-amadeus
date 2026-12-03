@@ -339,6 +339,14 @@ async function buildHeader(block) {
     brandLink.closest('.button-container')?.classList.remove('button-container');
     const logo = brandLink.querySelector('img');
     if (logo) logo.loading = 'eager';
+    // AEM solo guarda un enlace con texto: el texto del autor pasa a nombre accesible y no se pinta
+    const brandText = brandLink.textContent.trim();
+    if (logo && brandText) {
+      brandLink.setAttribute('aria-label', brandText);
+      [...brandLink.childNodes]
+        .filter((n) => n.nodeType === Node.TEXT_NODE)
+        .forEach((n) => n.remove());
+    }
   }
 
   // bar links and megamenu
