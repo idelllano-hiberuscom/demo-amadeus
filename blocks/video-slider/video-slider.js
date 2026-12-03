@@ -15,6 +15,7 @@
  *
  * @param {Element} block - Root element of the block
  */
+import { moveInstrumentation } from '../../scripts/scripts.js';
 import {
   placeholderLabels, instrumentBlockFallback, instrumentItemFallback, instrumentField,
 } from '../../scripts/eds-ai-utils.js';
@@ -69,6 +70,23 @@ function playVideo(media) {
 }
 
 /**
+ * El título es el campo de texto `copy_title`, que AEM entrega como `<p>`; el bloque espera
+ * un `<h2>`. Se sustituye el primer párrafo por un `<h2>` (con su instrumentación y sus hijos)
+ * si la celda tiene título y descripción, es decir, al menos dos párrafos.
+ * @param {Element} copyCell celda de texto del item
+ */
+function promoteTitle(copyCell) {
+  if (!copyCell || copyCell.querySelector('h2')) return;
+  const paragraphs = copyCell.querySelectorAll(':scope > p');
+  if (paragraphs.length < 2) return;
+  const [first] = paragraphs;
+  const h2 = document.createElement('h2');
+  moveInstrumentation(first, h2);
+  h2.append(...first.childNodes);
+  first.replaceWith(h2);
+}
+
+/**
  * Prepara una fila: clases, celdas por contenido, póster y botón de play.
  * @param {Element} row fila del item
  * @param {number} index posición del item
@@ -77,6 +95,7 @@ function playVideo(media) {
 function decorateItem(row, index) {
   row.classList.add('video-slider-item');
   const [mediaCell, copyCell] = [...row.children];
+  promoteTitle(copyCell);
   const title = copyCell?.querySelector('h2');
   const titleText = title?.textContent.trim() || '';
 
