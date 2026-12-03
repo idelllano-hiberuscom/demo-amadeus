@@ -7,6 +7,16 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 const DEFAULT_DELAY = 5000;
 const MP4 = /\.mp4($|\?)/i;
 
+/**
+ * MOCK (POC): the portal's videos are not in our DAM, so the authored DAM path of the
+ * portal (/content/dam/amadeuswebevo/…) is played from the portal itself.
+ * @param {string} href authored video path or URL
+ * @returns {string} playable URL
+ */
+function portalMedia(href) {
+  return href && href.startsWith('/content/dam/amadeuswebevo/') ? `https://amadeus.com${href}` : href;
+}
+
 /* keys of the placeholders sheet (+ fallback); {0} and {1} are filled in by the block */
 const DEFAULT_LABELS = {
   heroBannerCarousel: 'Carrusel',
@@ -99,7 +109,7 @@ function createVideo(link) {
   video.playsInline = true;
   video.preload = 'none';
   video.setAttribute('aria-hidden', 'true');
-  video.dataset.src = link.getAttribute('href');
+  video.dataset.src = portalMedia(link.getAttribute('href'));
   const wrapper = link.closest('p') || link;
   adopt(wrapper, video);
   adopt(link, video);
