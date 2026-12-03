@@ -1,0 +1,5 @@
+# Fines de linea: LF en git y en la copia de trabajo, en cualquier sistema (lint de EDS)
+* text=auto eol=lf
+
+# El filtro section se fusiona como lista (eds-ai: section-filter.mjs driver)
+models/_section.json merge=eds-ai-section

@@ -11,3 +11,23 @@ helix-importer-ui
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+
+# Hook de gates: rutas absolutas de esta máquina
+.claude/settings.local.json
+
+# Métricas de consumo de IA: generados por report.cjs (las sesiones sí se versionan)
+.eds-pipeline/ai-metrics/index.html
+.eds-pipeline/ai-metrics/metrics*.csv
+.claude/CLAUDE.md
+.github/copilot-instructions.md
+
+# Capa local del cliente (5.0): de cada persona
+eds-ai-capa/
+eds-ai.json
+
+# Montado por capas.mjs (5.0): se genera, no se versiona
+.claude/agents/
+.claude/skills/
+.claude/commands/
+.claude/.eds-ai-capas.json
+.eds-ai/

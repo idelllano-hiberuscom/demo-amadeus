@@ -1,0 +1,59 @@
+# eds-ai: config de OpenSpec para un repo AEM Edge Delivery (xwalk). Lo instala `openspec.mjs config`.
+# No contiene nombres de proyecto: todo se detecta del repositorio. Las listas con ': ' van entre comillas
+# (sin ellas YAML las lee como clave/valor y OpenSpec descarta la lista entera; `openspec doctor` lo dice).
+schema: spec-driven
+
+context: |
+    Repo AEM Edge Delivery Services con el boilerplate xwalk y Universal Editor. Toolkit EDS AI montado en .eds-ai/.
+    Bloques en blocks/<bloque>/ con <bloque>.js, <bloque>.css y _<bloque>.json (definitions, models y filters).
+    Vanilla JS y CSS moderno, sin frameworks. export default function decorate(block), síncrona, que decora el DOM
+    que entrega EDS sin reconstruirlo (prohibido innerHTML = '', replaceChildren() y outerHTML).
+    Los tokens de diseño viven en styles/ y el bloque los consume con var(…). Un token que falta se pide; uno
+    existente no se cambia sin aprobación. Una sola raíz .<bloque>-container, @media dentro de la regla que modifica,
+    listados con gap.
+    Los component-*.json de la raíz son salida de npm run build:json: nunca se editan. Registrar el bloque en
+    models/_section.json es un paso manual.
+    Cada bloque construido por el pipeline tiene un ticket en .eds-pipeline/tickets/ y un contrato técnico en
+    .eds-pipeline/contracts/<bloque>.md, que es la fuente de verdad del bloque. La spec viva de cada bloque está en
+    openspec/specs/components/<bloque>/spec.md.
+    Los changes add-<bloque> los genera .eds-ai/scripts/openspec.mjs desde el contrato: no se editan a mano. Lo que se
+    escribe con /opsx:propose son los evolutivos (update-…, fix-…) sobre bloques que ya existen.
+    Aceptación medida, nunca por autoevaluación: node .eds-ai/scripts/quality-gate.mjs --url <url> --block <bloque>
+    (perf ≥ 95, a11y 100, bp ≥ 95, seo ≥ 95, axe critical/serious 0) y node .eds-ai/scripts/css-audit.mjs --estatico
+    --block <bloque> --repo . sin hallazgos.
+    Escribir los artefactos en español; los requisitos llevan SHALL o MUST, que OpenSpec exige.
+
+rules:
+    proposal:
+        - 'Nombre del change con el prefijo de su tipo: update-<bloque>-<mejora> (feature sobre un bloque existente) o fix-<bloque>-<bug> (hotfix). add-<bloque> es solo para los changes que genera openspec.mjs'
+        - Declarar en Capabilities la capability afectada, components/<bloque> (el nombre de la carpeta en blocks/), también si el change no tiene delta de spec
+        - Un evolutivo toca un solo bloque. Si hacen falta dos, son dos changes
+        - Enlazar en Why la spec viva del bloque (openspec/specs/components/<bloque>/spec.md) y, si existe, su contrato técnico; no repetir su contenido
+        - Declarar qué queda fuera de alcance
+        - 'Todo hotfix es un change fix-: si no cambia comportamiento ya especificado, añadir "skip_specs: true" a .openspec.yaml y no crear delta de spec; si el bug revela un requisito incorrecto, delta con MODIFIED'
+    specs:
+        - Delta sobre la spec viva del bloque, con ADDED, MODIFIED o REMOVED; un MODIFIED copia el requisito entero y lo cambia
+        - Requisitos solo de comportamiento observable, desde el punto de vista del autor en Universal Editor o del usuario final
+        - Cada requisito lleva SHALL o MUST y al menos un escenario con WHEN y THEN
+        - No copiar el DOM, los estilos ni la evidencia del contrato; citar «contrato §N» cuando un requisito dependa de ellos
+    design:
+        - Solo decisiones técnicas y su porqué, en los términos del bloque (DOM de entrada, clases que emite el JS, tokens, imágenes y LCP)
+        - Si el cambio altera la matriz de entrada, decirlo explícitamente; obliga a revisar el contenido ya publicado
+    tasks:
+        - 'Agrupar en secciones por rol en este orden y con estos títulos: "## 1. Desarrollo", "## 2. Universal Editor", "## 3. Gate", "## 4. Docs"; omitir las secciones sin tareas'
+        - 'Cada tarea empieza por la etiqueta de su rol: [dev] (eds-developer, .js y .css), [ue] (ue-qa-specialist, data-aue-* y _<bloque>.json), [gate] (medido por script), [docs] (contrato o documentación)'
+        - Cada tarea indica el fichero o la carpeta que toca
+        - '[gate] siempre: css-audit --estatico del bloque, quality-gate del bloque y la regresión del bloque en las páginas que ya lo usan'
+        - '[docs] solo si el contrato técnico del bloque deja de describir lo que hace'
+
+operations:
+    apply:
+        guidance:
+            - Implementar con el orchestrator, que delega cada etiqueta en su agente; /opsx:apply directamente solo para cambios pequeños sin bloque
+            - El change de un evolutivo lleva ticket (node .eds-ai/scripts/openspec.mjs ticket <change>) y lo aprueba una persona en el Gate 2
+            - Las casillas de tasks.md las marca el orquestador con openspec.mjs marcar; una tarea [gate] solo con el resultado del script que la mide
+            - La carpeta metrics/ del change la generan los hooks de métricas de consumo de IA; no editarla ni borrarla
+    archive:
+        guidance:
+            - Se archiva con el ticket en done y todas las tareas marcadas (node .eds-ai/scripts/openspec.mjs archivar <ticket_id>)
+            - 'Conservar la carpeta metrics/ del change: se archiva con él. Para descartar un change, archivarlo con --skip-specs (y --no-validate si sus specs son un borrador) en lugar de borrar su carpeta'
