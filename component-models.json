@@ -176,6 +176,22 @@
         "name": "rows",
         "value": "",
         "label": "Rows"
+      },
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Variante",
+        "description": "Estilo del bloque: contadores (stats) o promoción con imagen y vídeo (promo-media)",
+        "options": [
+          {
+            "name": "Stats",
+            "value": "stats"
+          },
+          {
+            "name": "Promo media",
+            "value": "promo-media"
+          }
+        ]
       }
     ]
   },
