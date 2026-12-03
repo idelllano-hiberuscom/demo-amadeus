@@ -33,6 +33,14 @@
             {
               "name": "Highlight",
               "value": "highlight"
+            },
+            {
+              "name": "Sky",
+              "value": "sky"
+            },
+            {
+              "name": "Cloud",
+              "value": "cloud"
             }
           ]
         }
