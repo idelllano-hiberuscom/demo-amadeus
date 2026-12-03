@@ -4,6 +4,11 @@
         margin: 0;
     }
 
+    /* texto de introducción (etiqueta y título) centrado sobre las teselas */
+    .default-content-wrapper {
+        text-align: center;
+    }
+
     .industries-wrapper {
         max-width: none;
         margin: 0;
