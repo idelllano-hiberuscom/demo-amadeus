@@ -8,6 +8,7 @@
 }
 
 .cards > ul > li {
+  position: relative;
   border: 1px solid #dadada;
   background-color: var(--background-color);
 }
@@ -24,4 +25,203 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.cards .cards-card-link:empty,
+.cards .cards-card-body:empty {
+  display: none;
+}
+
+/* whole-card link: the authored anchor covers the card (in Universal Editor it stays a visible field, without .is-linked) */
+.cards li.is-linked > .cards-card-link {
+  position: absolute;
+  inset: 0;
+}
+
+.cards li.is-linked > .cards-card-link a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-size: 0;
+}
+
+.cards li.is-linked > .cards-card-link a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* variant: carousel */
+.cards.carousel {
+  color: var(--color-navy);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.cards.carousel .cards-carousel-viewport {
+  overflow: hidden;
+}
+
+.cards.carousel .cards-carousel-viewport > ul {
+  display: flex;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  transition: transform 400ms;
+}
+
+.cards.carousel .cards-carousel-viewport > ul > li {
+  position: relative;
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  border: 0;
+  background-color: var(--color-white);
+}
+
+.cards.carousel .cards-card-image {
+  line-height: 0;
+}
+
+.cards.carousel .cards-card-image picture {
+  display: block;
+}
+
+.cards.carousel .cards-card-image img {
+  display: block;
+  width: 100%;
+  height: 136px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.cards.carousel .cards-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--space-3);
+}
+
+.cards.carousel .cards-card-body > p {
+  margin: 0;
+}
+
+/* the text arrives as 4 paragraphs (RTE): label, title, date, author, by order */
+.cards.carousel .cards-card-body > p:nth-child(1) {
+  flex-grow: 1;
+  margin-bottom: var(--space-2);
+  color: var(--color-blue);
+  font-size: 13px; /* local: only used by the card label */
+  font-weight: var(--font-weight-medium);
+}
+
+.cards.carousel .cards-card-body > p:nth-child(2) {
+  flex-grow: 1;
+  margin-bottom: var(--space-2);
+  font-weight: var(--font-weight-medium);
+}
+
+.cards.carousel .cards-card-body > p:nth-child(2) strong {
+  font-weight: inherit;
+}
+
+.cards.carousel .cards-card-body > p:nth-child(3) {
+  display: flex;
+  flex-grow: 1;
+  align-items: flex-end;
+}
+
+.cards.carousel .cards-carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: 32px;
+}
+
+.cards.carousel .cards-carousel-nav.is-single {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cards.carousel .cards-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cards.carousel .cards-carousel-dot {
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--color-navy);
+  background-color: var(--color-cloud);
+}
+
+.cards.carousel .cards-carousel-dot.is-active {
+  border-color: transparent;
+  background-color: var(--color-blue);
+}
+
+.cards.carousel .cards-carousel-dot.is-hidden {
+  display: none;
+}
+
+.cards.carousel .cards-carousel-button {
+  display: grid;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  place-content: center;
+  margin: 0;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-round);
+  background-color: transparent;
+  color: var(--color-navy);
+  font-family: var(--icon-font-family);
+  font-size: 32px;
+  line-height: 32px;
+  cursor: pointer;
+}
+
+.cards.carousel .cards-carousel-prev::before {
+  content: "\e921";
+}
+
+.cards.carousel .cards-carousel-next::before {
+  content: "\e923";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards.carousel .cards-carousel-viewport > ul {
+    transition: none;
+  }
+}
+
+@media (width >= 768px) {
+  .cards.carousel .cards-carousel-viewport > ul {
+    gap: var(--grid-gap);
+  }
+
+  .cards.carousel .cards-carousel-viewport > ul > li {
+    flex-basis: calc((100% - (2 * var(--grid-gap))) / 3);
+  }
+
+  .cards.carousel .cards-carousel-nav {
+    justify-content: flex-end;
+  }
+}
+
+@media (width >= 992px) {
+  .cards.carousel .cards-carousel-viewport > ul > li {
+    flex-basis: calc((100% - (3 * var(--grid-gap))) / 4);
+  }
+
+  .cards.carousel .cards-card-image img {
+    height: 166px;
+  }
+
+  .cards.carousel .cards-carousel-nav {
+    margin-top: var(--space-6);
+  }
 }

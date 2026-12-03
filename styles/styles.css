@@ -323,3 +323,130 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+/* section style: cloud (white background, as measured in the portal) */
+main .section.cloud {
+  background-color: var(--color-white);
+}
+
+/* section style: sky (light blue section with a Bootstrap-like container, 72/64/48px vertical padding) */
+main .section.sky {
+  margin: 0;
+  padding: 48px 0;
+  background-color: var(--color-sky);
+  color: var(--color-navy);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+main .section.sky > div {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0 var(--grid-gutter);
+}
+
+main .section.sky .default-content-wrapper {
+  margin-bottom: 32px;
+}
+
+/* header of the section: label, title, description and ghost button, all authored as default content */
+main .section.sky .default-content-wrapper > p {
+  margin: 0 0 var(--space-3);
+}
+
+main .section.sky .default-content-wrapper > p:first-child {
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+main .section.sky .default-content-wrapper h3 {
+  margin: var(--space-3) 0;
+  font-family: var(--body-font-family);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-heading);
+}
+
+main .section.sky .default-content-wrapper > p.button-wrapper {
+  display: flex;
+  margin: 0;
+}
+
+main .section.sky .default-content-wrapper a.button {
+  gap: var(--space-2);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  padding: 10px 0;
+  background-color: transparent;
+  color: var(--color-navy);
+  font-size: var(--font-size-lead);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-body);
+  text-decoration: none;
+}
+
+main .section.sky .default-content-wrapper a.button::after {
+  content: "\e944";
+  width: var(--icon-size);
+  height: var(--icon-size);
+  font-family: var(--icon-font-family);
+  font-size: var(--icon-size);
+  font-weight: normal;
+  line-height: var(--icon-size);
+}
+
+@media (width >= 576px) {
+  main .section.sky > div {
+    max-width: 540px;
+    margin: auto;
+  }
+}
+
+@media (width >= 768px) {
+  main .section.sky {
+    padding: 64px 0;
+  }
+
+  main .section.sky > div {
+    max-width: 720px;
+  }
+}
+
+@media (width >= 992px) {
+  main .section.sky {
+    padding: var(--space-section) 0;
+  }
+
+  main .section.sky > div {
+    max-width: 960px;
+  }
+
+  main .section.sky .default-content-wrapper {
+    display: grid;
+    grid-template-columns: 60% auto;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+  }
+
+  main .section.sky .default-content-wrapper > * {
+    grid-column: 1;
+  }
+
+  main .section.sky .default-content-wrapper > p.button-wrapper {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+@media (width >= 1200px) {
+  main .section.sky > div {
+    max-width: 1140px;
+  }
+}
+
+@media (width >= 1400px) {
+  main .section.sky > div {
+    max-width: var(--content-max-width);
+  }
+}
